@@ -1,0 +1,18 @@
+<div class="game-container">
+    <h3>Rock Paper Scissors</h3>
+    <div class="choices">
+        <button *ngFor="let choice of choice" (click)="play(choice)">
+            <img [src]="choice.toLowerCase() + '.jpeg'" alt="Player Choice" />
+            {{ choice }}
+        </button>
+    </div>
+    <div class="result" *ngIf="playerChoice && computerChoice">
+        <p>You chose: <b>{{ playerChoice }}</b>
+            <img [src]="playerChoice.toLowerCase() + '.jpeg'" alt="Player Choice">
+        </p>
+        <p>Computer chose: <b>{{ computerChoice }}</b>
+            <img [src]="computerChoice.toLowerCase() + '.jpeg'" alt="Computer Choice">
+        </p>
+        <h2>{{ result }}</h2>
+    </div>
+</div>
